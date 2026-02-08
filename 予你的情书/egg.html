@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>致我的女孩 - 小彩蛋</title>
+    <!-- 引入外部资源 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@3.4.1/dist/tailwind.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+    <style>
+        /* 重置所有边距和填充 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            scroll-behavior: smooth;
+            font-family: "Source Han Sans CN", "Alibaba PuHuiTi", sans-serif;
+            overflow-x: hidden;
+            background: #0a0a1f;
+            min-height: 100vh;
+        }
+        
+        /* 导航栏完美解决方案 */
+        .nav-container {
+            display: flex;
+            width: 100vw;
+            max-width: 100vw;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 31, 0.85);
+            backdrop-filter: blur(15px);
+            z-index: 100;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .nav-button {
+            flex: 1;
+            text-align: center;
+            padding: 20px 0;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+            font-size: 16px;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            background: transparent;
+            cursor: pointer;
+            min-width: 0;
+            overflow: hidden;
+            letter-spacing: 0.5px;
+        }
+        
+        .nav-button:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .nav-button.active {
+            color: #fff;
+            font-weight: 600;
+            background: linear-gradient(90deg, rgba(168, 85, 247, 0.15), rgba(236, 72, 153, 0.15));
+        }
+        
+        .nav-button.active::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #a855f7, #ec4899);
+        }
+        
+        .nav-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 3px;
+            background: linear-gradient(90deg, #a855f7, #ec4899);
+            border-radius: 3px;
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.7);
+        }
+        
+        /* 页面主容器 */
+        .page-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 20px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* 高级背景效果 */
+        .background-effect {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .gradient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.3;
+            animation: floatOrb 30s infinite linear;
+        }
+        
+        .orb-1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, #a855f7, transparent 70%);
+            top: -200px;
+            left: -200px;
+        }
+        
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #ec4899, transparent 70%);
+            bottom: -150px;
+            right: -150px;
+            animation-delay: 10s;
+        }
+        
+        @keyframes floatOrb {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(30px, -30px) rotate(90deg);
+            }
+            50% {
+                transform: translate(0, -60px) rotate(180deg);
+            }
+            75% {
+                transform: translate(-30px, -30px) rotate(270deg);
+            }
+        }
+        
+        /* 星光效果 */
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 4s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0.2;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+        
+        /* 标题区域 */
+        .title-section {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 20;
+        }
+        
+        .main-title {
+            font-size: 4.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff 0%, #f0abfc 50%, #c084fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            text-shadow: 0 10px 30px rgba(168, 85, 247, 0.3);
+            letter-spacing: 1px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .main-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #a855f7, #ec4899, transparent);
+            border-radius: 3px;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+        
+        /* 情人节倒计时卡片 */
+        .valentine-card {
+            background: rgba(20, 20, 40, 0.4);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.3),
+                inset 0 0 50px rgba(168, 85, 247, 0.05);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .valentine-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .valentine-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #a855f7, #ec4899, transparent);
+        }
+        
+        .card-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .card-icon {
+            font-size: 4rem;
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        
+        .card-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        
+        .card-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-style: italic;
+        }
+        
+        /* 倒计时计时器 */
+        .countdown-timer {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .time-unit {
+            background: rgba(30, 30, 50, 0.6);
+            border-radius: 20px;
+            padding: 25px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .time-unit:hover {
+            background: rgba(40, 40, 60, 0.7);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(168, 85, 247, 0.2);
+        }
+        
+        .time-value {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: white;
+            line-height: 1;
+            margin-bottom: 5px;
+            text-shadow: 0 5px 15px rgba(168, 85, 247, 0.3);
+        }
+        
+        .time-label {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .countdown-message {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            font-style: italic;
+        }
+        
+        /* 彩蛋按钮卡片 */
+        .egg-card {
+            background: rgba(20, 20, 40, 0.4);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.3),
+                inset 0 0 50px rgba(236, 72, 153, 0.05);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .egg-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .egg-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ec4899, #f87171, transparent);
+        }
+        
+        .egg-button-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .egg-button {
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            border: none;
+            border-radius: 50%;
+            width: 150px;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 
+                0 20px 40px rgba(168, 85, 247, 0.3),
+                0 0 60px rgba(236, 72, 153, 0.2);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .egg-button::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+        }
+        
+        .egg-button:hover {
+            transform: scale(1.1) rotate(15deg);
+            box-shadow: 
+                0 30px 60px rgba(168, 85, 247, 0.4),
+                0 0 80px rgba(236, 72, 153, 0.3);
+        }
+        
+        .egg-button:hover::before {
+            transform: rotate(405deg);
+        }
+        
+        .egg-button i {
+            font-size: 4.5rem;
+            color: white;
+            z-index: 2;
+            position: relative;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .egg-description {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-top: 30px;
+        }
+        
+        /* 隐藏的悄悄话区域 */
+        .whisper-section {
+            margin-top: 60px;
+            max-width: 900px;
+            position: relative;
+            z-index: 20;
+        }
+        
+        .whisper-card {
+            background: rgba(20, 20, 40, 0.4);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.3),
+                inset 0 0 50px rgba(245, 158, 11, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .whisper-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #f59e0b, #fbbf24, transparent);
+        }
+        
+        .whisper-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .whisper-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 10%;
+            width: 80%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #f59e0b, transparent);
+        }
+        
+        .whisper-messages {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .whisper-message {
+            background: linear-gradient(135deg, rgba(30, 30, 50, 0.7), rgba(40, 40, 60, 0.7));
+            border-radius: 20px;
+            padding: 30px;
+            border-left: 5px solid #f59e0b;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .whisper-message:hover {
+            transform: translateX(10px);
+            box-shadow: 0 15px 30px rgba(245, 158, 11, 0.15);
+        }
+        
+        .whisper-message::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(245, 158, 11, 0.05), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .whisper-message:hover::before {
+            opacity: 1;
+        }
+        
+        .whisper-text {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+            line-height: 1.7;
+            position: relative;
+            z-index: 2;
+            font-style: italic;
+        }
+        
+        /* 爱心雨效果 */
+        .heart {
+            position: absolute;
+            opacity: 0;
+            animation: heartFloat 3s ease-in-out forwards;
+            pointer-events: none;
+            z-index: 10;
+        }
+        
+        @keyframes heartFloat {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg) scale(0.5);
+                opacity: 0;
+            }
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 1200px) {
+            .countdown-timer {
+                gap: 15px;
+            }
+            
+            .time-value {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .main-title {
+                font-size: 3.2rem;
+            }
+            
+            .valentine-card,
+            .egg-card,
+            .whisper-card {
+                padding: 40px 30px;
+            }
+            
+            .countdown-timer {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            
+            .egg-button {
+                width: 130px;
+                height: 130px;
+            }
+            
+            .egg-button i {
+                font-size: 4rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+                padding: 0 20px;
+            }
+            
+            .card-title,
+            .whisper-title {
+                font-size: 1.8rem;
+            }
+            
+            .time-value {
+                font-size: 2.5rem;
+            }
+            
+            .countdown-timer {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .egg-button {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .egg-button i {
+                font-size: 3.5rem;
+            }
+            
+            .whisper-message {
+                padding: 25px 20px;
+            }
+            
+            .whisper-text {
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 2rem;
+            }
+            
+            .nav-button {
+                padding: 18px 0;
+                font-size: 14px;
+            }
+            
+            .egg-button {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .egg-button i {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 修复版导航栏 - 绝对无留白 -->
+    <div class="nav-container">
+        <a href="index.html" class="nav-button">首页</a>
+        <a href="photos.html" class="nav-button">她的模样</a>
+        <a href="words.html" class="nav-button">想对你说</a>
+        <a href="egg.html" class="nav-button active">小彩蛋</a>
+    </div>
+
+    <!-- 高级背景效果 -->
+    <div class="background-effect" id="backgroundEffect">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+    </div>
+
+    <!-- 页面主内容 -->
+    <div class="page-container">
+        <!-- 标题区域 -->
+        <div class="title-section">
+            <h1 class="main-title animate__animated animate__fadeInDown">小彩蛋 ✨</h1>
+            <p class="subtitle animate__animated animate__fadeIn animate__delay-300">
+                这里藏着一些特别的惊喜，每一个都是为你准备的浪漫
+            </p>
+        </div>
+        
+        <!-- 情人节倒计时 -->
+        <div class="valentine-card animate__animated animate__fadeInUp">
+            <div class="card-header">
+                <div class="card-icon">
+                    <i class="fa fa-heart"></i>
+                </div>
+                <h2 class="card-title">距离我们的第一个情人节</h2>
+                <p class="card-subtitle">2025年2月14日 • 我们的第一个情人节</p>
+            </div>
+            
+            <div class="countdown-timer">
+                <div class="time-unit">
+                    <div class="time-value" id="days">0</div>
+                    <div class="time-label">天</div>
+                </div>
+                <div class="time-unit">
+                    <div class="time-value" id="hours">00</div>
+                    <div class="time-label">小时</div>
+                </div>
+                <div class="time-unit">
+                    <div class="time-value" id="minutes">00</div>
+                    <div class="time-label">分钟</div>
+                </div>
+                <div class="time-unit">
+                    <div class="time-value" id="seconds">00</div>
+                    <div class="time-label">秒</div>
+                </div>
+            </div>
+            
+            <p class="countdown-message">
+                每一天都在期待这个特别的日子，因为那是我可以名正言顺向你表达更多爱意的时刻 ❤️
+            </p>
+        </div>
+        
+        <!-- 彩蛋按钮 -->
+        <div class="egg-card animate__animated animate__fadeInUp animate__delay-200">
+            <div class="card-header">
+                <h2 class="card-title">点击爱心触发惊喜</h2>
+                <p class="card-subtitle">会有意想不到的效果哦！</p>
+            </div>
+            
+            <div class="egg-button-container">
+                <button id="egg-btn" class="egg-button">
+                    <i class="fa fa-heart"></i>
+                </button>
+            </div>
+            
+            <p class="egg-description">
+                每次点击都会有不同的爱心雨效果，让整个屏幕充满我对你的爱意 💕
+            </p>
+        </div>
+        
+        <!-- 隐藏的悄悄话 -->
+        <div class="whisper-section animate__animated animate__fadeInUp animate__delay-400">
+            <div class="whisper-card">
+                <h2 class="whisper-title">藏在心底的悄悄话</h2>
+                
+                <div class="whisper-messages">
+                    <div class="whisper-message">
+                        <p class="whisper-text">你知道吗？每次看到你笑，我的世界都会瞬间明亮起来。你的笑容有一种魔力，能驱散我所有的阴霾和烦恼。</p>
+                    </div>
+                    
+                    <div class="whisper-message">
+                        <p class="whisper-text">和你在一起的每一刻，都像在收集星星，闪闪发光。即使是平凡的日常，因为有你的存在，也变得无比珍贵。</p>
+                    </div>
+                    
+                    <div class="whisper-message">
+                        <p class="whisper-text">希望未来的每一天，我都能成为让你开心的理由。我想用一生的时间，去创造属于我们的幸福回忆。</p>
+                    </div>
+                    
+                    <div class="whisper-message">
+                        <p class="whisper-text">有时候我会想，遇见你是我这辈子最幸运的事。谢谢你出现在我的生命里，让我的世界变得完整而美好。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. 创建星光背景
+        function createStars() {
+            const container = document.getElementById('backgroundEffect');
+            const starCount = 80;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                // 随机大小
+                const size = 1 + Math.random() * 3;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                
+                // 随机位置
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                
+                // 随机动画延迟和持续时间
+                const delay = Math.random() * 4;
+                const duration = 3 + Math.random() * 3;
+                star.style.animationDelay = `${delay}s`;
+                star.style.animationDuration = `${duration}s`;
+                
+                container.appendChild(star);
+            }
+        }
+        
+        // 2. 情人节倒计时
+        function updateValentineCountdown() {
+            // 设置2025年情人节日期
+            const targetDate = new Date('2025-02-14T00:00:00');
+            const now = new Date();
+            const diff = targetDate - now;
+            
+            // 如果情人节已经过了，计算下一年的情人节
+            if (diff < 0) {
+                targetDate.setFullYear(targetDate.getFullYear() + 1);
+                const newDiff = targetDate - now;
+                updateCountdownValues(newDiff);
+                return;
+            }
+            
+            updateCountdownValues(diff);
+        }
+        
+        function updateCountdownValues(diff) {
+            // 计算时间单位
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            // 更新显示
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+            
+            // 添加数字变化动画
+            if (seconds === 59) {
+                const timeElements = document.querySelectorAll('.time-value');
+                timeElements.forEach(el => {
+                    el.classList.add('animate-pulse');
+                    setTimeout(() => {
+                        el.classList.remove('animate-pulse');
+                    }, 500);
+                });
+            }
+        }
+        
+        // 初始化倒计时
+        updateValentineCountdown();
+        setInterval(updateValentineCountdown, 1000);
+        
+        // 3. 彩蛋按钮（爱心雨效果增强版）
+        const eggBtn = document.getElementById('egg-btn');
+        const heartColors = [
+            '#f87171', '#ec4899', '#db2777', '#f472b6', '#f9a8d4',
+            '#a855f7', '#8b5cf6', '#6366f1', '#3b82f6', '#0ea5e9'
+        ];
+        
+        eggBtn.addEventListener('click', () => {
+            const body = document.body;
+            
+            // 创建更多爱心，效果更密集
+            for (let i = 0; i < 50; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '<i class="fa fa-heart"></i>';
+                
+                // 随机位置
+                heart.style.left = `${Math.random() * 100}vw`;
+                heart.style.top = `${Math.random() * 100}vh`;
+                
+                // 随机大小
+                const size = 20 + Math.random() * 40;
+                heart.style.fontSize = `${size}px`;
+                
+                // 随机颜色
+                heart.style.color = heartColors[Math.floor(Math.random() * heartColors.length)];
+                
+                // 随机动画延迟和持续时间
+                const duration = 2 + Math.random() * 3;
+                heart.style.animation = `heartFloat ${duration}s ease-in-out forwards`;
+                
+                // 随机动画延迟
+                heart.style.animationDelay = `${Math.random() * 1.5}s`;
+                
+                // 随机旋转方向
+                const rotation = Math.random() > 0.5 ? 360 : -360;
+                heart.style.setProperty('--rotation', `${rotation}deg`);
+                
+                // 添加到页面
+                body.appendChild(heart);
+                
+                // 移除爱心元素
+                setTimeout(() => {
+                    if (heart.parentNode) {
+                        heart.parentNode.removeChild(heart);
+                    }
+                }, duration * 1000);
+            }
+            
+            // 添加按钮点击反馈
+            eggBtn.style.transform = 'scale(0.9)';
+            setTimeout(() => {
+                eggBtn.style.transform = 'scale(1)';
+            }, 150);
+            
+            // 随机改变按钮颜色
+            const randomColor = heartColors[Math.floor(Math.random() * heartColors.length)];
+            eggBtn.style.background = `linear-gradient(135deg, ${randomColor}, ${heartColors[(heartColors.indexOf(randomColor) + 3) % heartColors.length]})`;
+        });
+        
+        // 4. 导航栏交互
+        document.querySelectorAll('.nav-button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // 添加点击反馈
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+            });
+        });
+        
+        // 5. 页面加载完成后初始化
+        window.addEventListener('load', () => {
+            // 创建星光背景
+            createStars();
+            
+            // 添加元素进入动画
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        if (entry.target.classList.contains('title-section')) {
+                            entry.target.classList.add('animate__animated', 'animate__fadeInDown');
+                        } else {
+                            entry.target.classList.add('animate__animated', 'animate__fadeInUp');
+                        }
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            // 观察页面元素
+            document.querySelectorAll('.title-section, .valentine-card, .egg-card, .whisper-section').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>致我的女孩 - 想对你说</title>
+    <!-- 引入外部资源 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@3.4.1/dist/tailwind.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+    <style>
+        /* 重置所有边距和填充 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            scroll-behavior: smooth;
+            font-family: "Source Han Sans CN", "Alibaba PuHuiTi", sans-serif;
+            overflow-x: hidden; /* 防止水平滚动 */
+        }
+        
+        /* 爱心粒子动画（增强版） */
+        .heart {
+            position: absolute;
+            opacity: 0;
+            animation: heartFloat 3s ease-in-out forwards;
+            pointer-events: none;
+            z-index: 10;
+        }
+        
+        @keyframes heartFloat {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg) scale(0.5);
+                opacity: 0;
+            }
+        }
+        
+        /* 导航栏完美解决方案 */
+        .nav-container {
+            display: flex;
+            width: 100vw; /* 使用视口宽度 */
+            max-width: 100vw;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            backdrop-filter: blur(10px);
+            z-index: 50;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .nav-button {
+            flex: 1; /* 等分剩余空间 */
+            text-align: center;
+            padding: 16px 0;
+            color: #db2777;
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            min-width: 0; /* 防止按钮内容溢出 */
+            overflow: hidden;
+        }
+        
+        .nav-button:hover {
+            background: linear-gradient(135deg, rgba(251, 207, 232, 0.3), rgba(254, 205, 211, 0.3));
+            color: #be185d;
+        }
+        
+        .nav-button.active {
+            background: linear-gradient(135deg, rgba(251, 207, 232, 0.5), rgba(254, 205, 211, 0.5));
+            color: #be185d;
+        }
+        
+        .nav-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 3px;
+            background: linear-gradient(90deg, #ec4899, #f87171);
+            border-radius: 3px 3px 0 0;
+        }
+        
+        /* 内容区域 */
+        .words-section {
+            width: 100vw;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px 40px; /* 给导航栏留出空间 */
+            background: linear-gradient(135deg, rgba(254, 205, 211, 0.1), rgba(252, 231, 243, 0.1));
+        }
+        
+        /* 情话卡片样式 */
+        .love-card {
+            background: linear-gradient(135deg, #ffffff 0%, #fdf2f8 100%);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(251, 113, 133, 0.1);
+            padding: 32px;
+            margin-bottom: 24px;
+            border: 1px solid #fbcfe8;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .love-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(251, 113, 133, 0.15);
+        }
+        
+        .love-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, #ec4899, #f87171);
+        }
+        
+        .love-card h3 {
+            color: #db2777;
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .love-card h3 i {
+            color: #f87171;
+        }
+        
+        .love-card p {
+            color: #4b5563;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        
+        /* 随机情话按钮样式 */
+        .random-btn {
+            background: linear-gradient(135deg, #f87171, #ec4899);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 16px 32px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 8px 20px rgba(251, 113, 133, 0.3);
+            margin: 40px auto;
+        }
+        
+        .random-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 25px rgba(251, 113, 133, 0.4);
+        }
+        
+        .random-btn:active {
+            transform: translateY(0) scale(1);
+        }
+        
+        /* 随机情话展示框 */
+        .random-box {
+            background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+            border-radius: 16px;
+            padding: 24px;
+            border: 2px solid #fbcfe8;
+            box-shadow: 0 8px 20px rgba(251, 113, 133, 0.1);
+            margin-top: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .random-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ec4899, #f87171);
+        }
+        
+        .random-box p {
+            color: #7c3aed;
+            font-size: 1.2rem;
+            text-align: center;
+            line-height: 1.6;
+            font-style: italic;
+        }
+        
+        /* 装饰元素 */
+        .decoration-heart {
+            position: absolute;
+            color: rgba(251, 113, 133, 0.2);
+            font-size: 5rem;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        /* 打字机效果 */
+        .typewriter {
+            overflow: hidden;
+            border-right: 3px solid #f87171;
+            white-space: nowrap;
+            margin: 0 auto;
+            letter-spacing: .15em;
+            animation: 
+                typing 3.5s steps(40, end),
+                blink-caret .75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #f87171; }
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .love-card {
+                padding: 24px 20px;
+            }
+            
+            .love-card h3 {
+                font-size: 1.3rem;
+            }
+            
+            .love-card p {
+                font-size: 1rem;
+            }
+            
+            .random-btn {
+                padding: 14px 24px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pink-50 to-purple-50">
+    <!-- 修复版导航栏 - 绝对无留白 -->
+    <div class="nav-container">
+        <a href="index.html" class="nav-button">首页</a>
+        <a href="photos.html" class="nav-button">她的模样</a>
+        <a href="words.html" class="nav-button active">想对你说</a>
+        <a href="egg.html" class="nav-button">小彩蛋</a>
+    </div>
+
+    <!-- 情话专区 -->
+    <section id="words" class="words-section">
+        <div class="w-full max-w-4xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold text-pink-700 mb-4 animate__animated animate__fadeIn">
+                    想对你说 ❤️
+                </h2>
+                <p class="text-lg text-purple-600 max-w-2xl mx-auto animate__animated animate__fadeIn animate__delay-300">
+                    这里藏着我所有想说却不敢当面说的话，每一句都是真心
+                </p>
+            </div>
+            
+            <!-- 装饰爱心（背景） -->
+            <div class="decoration-heart top-10 left-10 animate-pulse">❤️</div>
+            <div class="decoration-heart top-20 right-10 animate-pulse" style="animation-delay: 0.5s;">💖</div>
+            <div class="decoration-heart bottom-20 left-20 animate-pulse" style="animation-delay: 1s;">💕</div>
+            
+            <!-- 情话内容 -->
+            <div class="relative z-20">
+                <div class="love-card animate__animated animate__fadeInUp">
+                    <h3><i class="fa fa-heart"></i> 日常心动</h3>
+                    <p>
+                        每天醒来第一件事就是想你，哪怕只是看到你发的一条消息，都能让我开心一整天。和你在一起的每一秒，都像是被温柔包裹着。你的笑声是我听过最美妙的音乐，你的笑容是我见过最灿烂的阳光。我想就这样一直陪着你，看遍所有美好，体验世间温柔。
+                    </p>
+                </div>
+                
+                <div class="love-card animate__animated animate__fadeInUp animate__delay-200">
+                    <h3><i class="fa fa-calendar"></i> 纪念日告白</h3>
+                    <p>
+                        还记得我们在一起的第一天吗？你穿了一件白色的裙子，笑起来眼睛弯弯的，那一刻我就知道，我要把所有的温柔都给你。往后的每一个纪念日，我都会陪在你身边，爱你不止三千遍。这些日子里，我们一起经历了太多美好，每一个瞬间都深深印在我的心里。
+                    </p>
+                </div>
+                
+                <div class="love-card animate__animated animate__fadeInUp animate__delay-400">
+                    <h3><i class="fa fa-star"></i> 未来期许</h3>
+                    <p>
+                        我想和你一起看清晨的日出，一起逛傍晚的菜市场，一起窝在沙发上看电影，一起走过岁岁年年。不管未来有多少风雨，我都会牵着你的手，做你永远的依靠。我期待着我们共同创造的美好未来，那里有我们的家，有我们的梦想，有我们共同编织的幸福。
+                    </p>
+                </div>
+                
+                <div class="love-card animate__animated animate__fadeInUp animate__delay-600">
+                    <h3><i class="fa fa-moon-o"></i> 深夜思念</h3>
+                    <p>
+                        夜深人静的时候，总是会特别想你。想你现在在做什么，有没有好好休息，有没有偶尔想起我。我的手机永远为你24小时开机，我的心里永远为你保留最温暖的位置。无论什么时候，只要你需要，我都在。
+                    </p>
+                </div>
+                
+                <!-- 随机情话按钮 -->
+                <div class="text-center">
+                    <button id="random-word" class="random-btn animate__animated animate__fadeInUp animate__delay-800">
+                        <i class="fa fa-magic"></i> 点击解锁随机情话
+                    </button>
+                </div>
+                
+                <!-- 随机情话展示 -->
+                <div id="random-word-box" class="random-box hidden">
+                    <p id="random-word-content"></p>
+                </div>
+            </div>
+            
+            <!-- 额外提示 -->
+            <div class="mt-16 text-center animate__animated animate__fadeInUp animate__delay-1000">
+                <div class="inline-block bg-pink-50 rounded-xl p-6 shadow-lg border border-pink-200 max-w-2xl">
+                    <i class="fa fa-lightbulb-o text-pink-500 text-2xl mb-3"></i>
+                    <p class="text-gray-700">这些话语会随着时间不断更新，记录我们爱情的每一个阶段。如果你有特别想听的话，也可以告诉我哦！</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // 1. 随机情话功能（增强版）
+        const randomWords = [
+            "你知道吗？每次和你吵架，我都先认输，不是因为我错了，而是我怕失去你 😘",
+            "我的钱包里永远有你的照片，手机壁纸是你，聊天背景也是你，满眼都是你 ✨",
+            "想把所有好吃的都给你，把所有好玩的都带你去，把所有的爱都给你 💓",
+            "就算全世界都反对，我也会站在你这边，因为你是我的全世界 🫂",
+            "下辈子我还要遇见你，还要和你在一起，还要爱你 💞",
+            "你是我平淡生活里突然闯入的惊喜，是我所有期待的来源 🌟",
+            "和你在一起的每一天，都像是情人节，充满甜蜜和浪漫 🌹",
+            "你的存在本身，就是我最珍贵的礼物，无需任何修饰 🎁",
+            "我会一直记得，第一次见你时心跳加速的感觉，到现在依然如此 💗",
+            "你是我所有温柔的归宿，所有坚强的理由，所有未来的方向 🧭"
+        ];
+        
+        const randomBtn = document.getElementById('random-word');
+        const randomBox = document.getElementById('random-word-box');
+        const randomContent = document.getElementById('random-word-content');
+        
+        // 记录已显示的情话，避免重复
+        let usedWords = [];
+        
+        randomBtn.addEventListener('click', () => {
+            // 如果所有情话都已显示过，重置记录
+            if (usedWords.length >= randomWords.length) {
+                usedWords = [];
+            }
+            
+            // 过滤出未使用的情话
+            const availableWords = randomWords.filter(word => !usedWords.includes(word));
+            
+            // 随机选择一条
+            const randomIndex = Math.floor(Math.random() * availableWords.length);
+            const selectedWord = availableWords[randomIndex];
+            
+            // 记录已使用
+            usedWords.push(selectedWord);
+            
+            // 显示情话（带打字机效果）
+            randomBox.classList.remove('hidden');
+            randomContent.textContent = '';
+            randomBox.classList.add('animate__animated', 'animate__fadeIn');
+            
+            // 打字机效果显示文字
+            let i = 0;
+            const speed = 50; // 打字速度（毫秒）
+            
+            function typeWriter() {
+                if (i < selectedWord.length) {
+                    randomContent.textContent += selectedWord.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, speed);
+                }
+            }
+            
+            typeWriter();
+            
+            // 创建爱心粒子效果
+            createHearts();
+            
+            // 添加按钮点击反馈
+            randomBtn.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                randomBtn.style.transform = 'scale(1)';
+            }, 150);
+            
+            // 3秒后自动隐藏随机情话框（可选）
+            setTimeout(() => {
+                // randomBox.classList.add('hidden');
+            }, 10000);
+        });
+
+        // 2. 生成爱心粒子（增强版）
+        function createHearts() {
+            const colors = ['#f87171', '#ec4899', '#db2777', '#f472b6', '#f9a8d4'];
+            
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '<i class="fa fa-heart"></i>';
+                
+                // 随机位置（从按钮位置开始）
+                const btnRect = randomBtn.getBoundingClientRect();
+                const startX = btnRect.left + btnRect.width / 2;
+                const startY = btnRect.top + btnRect.height / 2;
+                
+                heart.style.left = `${startX}px`;
+                heart.style.top = `${startY}px`;
+                
+                // 随机大小
+                const size = 20 + Math.random() * 30;
+                heart.style.fontSize = `${size}px`;
+                
+                // 随机颜色
+                heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+                
+                // 随机动画延迟和持续时间
+                const duration = 2 + Math.random() * 2;
+                heart.style.animation = `heartFloat ${duration}s ease-in-out forwards`;
+                
+                // 随机动画延迟
+                heart.style.animationDelay = `${Math.random() * 1}s`;
+                
+                // 随机最终位置偏移
+                const offsetX = (Math.random() - 0.5) * 200;
+                heart.style.setProperty('--offset-x', `${offsetX}px`);
+                
+                // 添加到页面
+                document.body.appendChild(heart);
+                
+                // 移除爱心元素
+                setTimeout(() => {
+                    if (heart.parentNode) {
+                        heart.parentNode.removeChild(heart);
+                    }
+                }, duration * 1000);
+            }
+        }
+
+        // 3. 导航栏交互
+        document.querySelectorAll('.nav-button').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                // 添加点击反馈
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+            });
+        });
+
+        // 4. 页面加载动画
+        window.addEventListener('load', () => {
+            // 为情话卡片添加进入视口的动画
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate__animated', 'animate__fadeInUp');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            // 观察所有情话卡片
+            document.querySelectorAll('.love-card').forEach(card => {
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>

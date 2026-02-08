@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>致我的女孩 - 首页</title>
+    <!-- 引入外部资源 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@3.4.1/dist/tailwind.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+    <style>
+        /* 重置所有边距和填充 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            scroll-behavior: smooth;
+            font-family: "Source Han Sans CN", "Alibaba PuHuiTi", sans-serif;
+            overflow-x: hidden; /* 防止水平滚动 */
+        }
+        
+        /* 导航栏完美解决方案 */
+        .nav-container {
+            display: flex;
+            width: 100vw; /* 使用视口宽度 */
+            max-width: 100vw;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 50;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .nav-button {
+            flex: 1; /* 等分剩余空间 */
+            text-align: center;
+            padding: 16px 0;
+            color: #db2777;
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            min-width: 0; /* 防止按钮内容溢出 */
+            overflow: hidden;
+        }
+        
+        .nav-button:hover {
+            background: linear-gradient(135deg, rgba(251, 207, 232, 0.3), rgba(254, 205, 211, 0.3));
+            color: #be185d;
+        }
+        
+        .nav-button.active {
+            background: linear-gradient(135deg, rgba(251, 207, 232, 0.5), rgba(254, 205, 211, 0.5));
+            color: #be185d;
+        }
+        
+        .nav-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 3px;
+            background: linear-gradient(90deg, #ec4899, #f87171);
+            border-radius: 3px 3px 0 0;
+        }
+        
+        /* 首页内容 */
+        .home-section {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* 烟花画布 */
+        #fireworksCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        /* 首页内容容器 */
+        .home-content {
+            position: relative;
+            z-index: 20;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        /* 浮动爱心动画 */
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 10;
+            pointer-events: none;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            color: #f87171;
+            font-size: 20px;
+            opacity: 0;
+            animation: floatHeart 8s ease-in-out infinite;
+        }
+        
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* 霓虹文字效果 */
+        .neon-text {
+            color: #fff;
+            text-shadow: 
+                0 0 10px #ff007f,
+                0 0 20px #ff007f,
+                0 0 40px #ff007f,
+                0 0 80px #ff007f,
+                0 0 120px #ff007f;
+            animation: neonGlow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes neonGlow {
+            from {
+                text-shadow: 
+                    0 0 5px #ff007f,
+                    0 0 10px #ff007f,
+                    0 0 15px #ff007f,
+                    0 0 20px #ff007f,
+                    0 0 25px #ff007f;
+            }
+            to {
+                text-shadow: 
+                    0 0 10px #ff00ff,
+                    0 0 20px #ff00ff,
+                    0 0 30px #ff00ff,
+                    0 0 40px #ff00ff,
+                    0 0 50px #ff00ff;
+            }
+        }
+        
+        /* 渐变文字效果 */
+        .gradient-text {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-purple-900 via-pink-800 to-purple-900">
+    <!-- 开场动画 -->
+    <div id="loader" class="fixed inset-0 bg-gradient-to-br from-purple-900 via-pink-800 to-purple-900 flex items-center justify-center z-50">
+        <div class="text-center">
+            <h1 class="text-5xl md:text-7xl font-bold neon-text mb-6 animate__animated animate__pulse animate__infinite">✨</h1>
+            <p class="text-white text-xl animate__animated animate__fadeIn animate__delay-1s">加载中...</p>
+        </div>
+    </div>
+
+    <!-- 修复版导航栏 - 绝对无留白 -->
+    <div class="nav-container">
+        <a href="index.html" class="nav-button active">首页</a>
+        <a href="photos.html" class="nav-button">她的模样</a>
+        <a href="words.html" class="nav-button">想对你说</a>
+        <a href="egg.html" class="nav-button">小彩蛋</a>
+    </div>
+
+    <!-- 烟花画布 -->
+    <canvas id="fireworksCanvas"></canvas>
+    
+    <!-- 浮动爱心背景 -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- 首页区域 -->
+    <section id="home" class="home-section">
+        <div class="home-content">
+            <h1 class="text-5xl md:text-8xl font-bold gradient-text mb-6 animate__animated animate__fadeInDown">
+                致我的女孩
+            </h1>
+            <p class="text-2xl md:text-4xl text-white mb-10 animate__animated animate__fadeInUp animate__delay-300">
+                你是我所有温柔的来源 <span class="animate-pulse">💖</span>
+            </p>
+        </div>
+    </section>
+
+    <script>
+        // 1. 开场动画
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.classList.add('animate__animated', 'animate__fadeOut');
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                    // 页面加载完成后开始烟花效果
+                    startFireworks();
+                    createFloatingHearts();
+                }, 800);
+            }, 2000);
+        });
+
+        // 2. 烟花效果
+        let fireworks = [];
+        let particles = [];
+        let canvas, ctx;
+        let animationId;
+
+        function startFireworks() {
+            canvas = document.getElementById('fireworksCanvas');
+            ctx = canvas.getContext('2d');
+            
+            // 设置画布尺寸
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+            
+            // 开始动画循环
+            animate();
+            
+            // 定期发射烟花（增加频率，让烟花更密集）
+            setInterval(() => {
+                launchRandomFirework();
+            }, 500); // 每0.5秒发射一个烟花
+            
+            // 初始时发射一批烟花
+            setTimeout(() => {
+                for (let i = 0; i < 10; i++) {
+                    setTimeout(() => {
+                        launchRandomFirework();
+                    }, i * 100);
+                }
+            }, 1000);
+        }
+
+        // 烟花类
+        class Firework {
+            constructor(x, y, targetX, targetY) {
+                this.x = x;
+                this.y = y;
+                this.targetX = targetX;
+                this.targetY = targetY;
+                this.speed = 8;
+                this.velocity = {
+                    x: (targetX - x) / 30,
+                    y: (targetY - y) / 30
+                };
+                this.acceleration = 0.98;
+                this.distance = Math.sqrt(
+                    Math.pow(targetX - x, 2) + Math.pow(targetY - y, 2)
+                );
+                this.traveled = 0;
+                this.exploded = false;
+                this.color = `hsl(${Math.random() * 360}, 100%, 70%)`;
+            }
+            
+            update() {
+                this.velocity.y += 0.05;
+                this.x += this.velocity.x;
+                this.y += this.velocity.y;
+                this.traveled = Math.sqrt(
+                    Math.pow(this.x - (canvas.width / 2), 2) + Math.pow(this.y - canvas.height, 2)
+                );
+                
+                if (this.traveled >= this.distance * 0.9) {
+                    this.exploded = true;
+                    this.explode();
+                }
+            }
+            
+            explode() {
+                const particleCount = 100;
+                for (let i = 0; i < particleCount; i++) {
+                    const speed = 2 + Math.random() * 4;
+                    const angle = Math.PI * 2 * (i / particleCount);
+                    const velocity = {
+                        x: Math.cos(angle) * speed,
+                        y: Math.sin(angle) * speed
+                    };
+                    
+                    particles.push(new Particle(
+                        this.x,
+                        this.y,
+                        velocity,
+                        this.color
+                    ));
+                }
+            }
+            
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                
+                // 添加光晕效果
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 8, 0, Math.PI * 2);
+                ctx.fillStyle = this.color + '40';
+                ctx.fill();
+            }
+        }
+
+        // 粒子类
+        class Particle {
+            constructor(x, y, velocity, color) {
+                this.x = x;
+                this.y = y;
+                this.velocity = velocity;
+                this.color = color;
+                this.alpha = 1;
+                this.decay = 0.01 + Math.random() * 0.02;
+                this.size = 2 + Math.random() * 3;
+            }
+            
+            update() {
+                this.velocity.y += 0.05;
+                this.x += this.velocity.x;
+                this.y += this.velocity.y;
+                this.alpha -= this.decay;
+                this.size *= 0.99;
+            }
+            
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                
+                // 添加拖尾效果
+                ctx.beginPath();
+                ctx.arc(this.x - this.velocity.x, this.y - this.velocity.y, this.size * 0.7, 0, Math.PI * 2);
+                ctx.fillStyle = this.color + '80';
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        // 发射随机烟花
+        function launchRandomFirework() {
+            const x = canvas.width / 2;
+            const y = canvas.height;
+            const targetX = Math.random() * canvas.width;
+            const targetY = Math.random() * (canvas.height / 2);
+            
+            fireworks.push(new Firework(x, y, targetX, targetY));
+        }
+
+        // 动画循环
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // 添加星空背景
+            drawStars();
+            
+            // 更新和绘制烟花
+            for (let i = fireworks.length - 1; i >= 0; i--) {
+                fireworks[i].update();
+                fireworks[i].draw();
+                
+                if (fireworks[i].exploded) {
+                    fireworks.splice(i, 1);
+                }
+            }
+            
+            // 更新和绘制粒子
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].update();
+                particles[i].draw();
+                
+                if (particles[i].alpha <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+            
+            animationId = requestAnimationFrame(animate);
+        }
+
+        // 绘制星空背景
+        function drawStars() {
+            for (let i = 0; i < 100; i++) {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height;
+                const radius = Math.random() * 1.5;
+                const opacity = Math.random() * 0.8 + 0.2;
+                
+                ctx.beginPath();
+                ctx.arc(x, y, radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${opacity})`;
+                ctx.fill();
+            }
+        }
+
+        // 3. 创建浮动爱心
+        function createFloatingHearts() {
+            const container = document.getElementById('floatingHearts');
+            const heartCount = 15;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.innerHTML = '❤️';
+                
+                // 随机位置
+                heart.style.left = `${Math.random() * 100}%`;
+                
+                // 随机大小
+                const size = 20 + Math.random() * 30;
+                heart.style.fontSize = `${size}px`;
+                
+                // 随机颜色
+                const colors = ['#ff007f', '#ff00ff', '#ff6b9d', '#ff1493', '#ff69b4'];
+                heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+                
+                // 随机动画延迟和持续时间
+                const delay = Math.random() * 5;
+                const duration = 8 + Math.random() * 4;
+                heart.style.animationDelay = `${delay}s`;
+                heart.style.animationDuration = `${duration}s`;
+                
+                container.appendChild(heart);
+            }
+        }
+
+        // 4. 导航栏交互
+        document.querySelectorAll('.nav-button').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                // 添加点击反馈
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>致我的女孩 - 她的模样</title>
+    <!-- 引入外部资源 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@3.4.1/dist/tailwind.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+    <style>
+        /* 重置所有边距和填充 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            scroll-behavior: smooth;
+            font-family: "Source Han Sans CN", "Alibaba PuHuiTi", sans-serif;
+            overflow-x: hidden;
+            background: #0a0a1f;
+            min-height: 100vh;
+        }
+        
+        /* 导航栏完美解决方案 */
+        .nav-container {
+            display: flex;
+            width: 100vw;
+            max-width: 100vw;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 31, 0.85);
+            backdrop-filter: blur(15px);
+            z-index: 100;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .nav-button {
+            flex: 1;
+            text-align: center;
+            padding: 20px 0;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+            font-size: 16px;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            background: transparent;
+            cursor: pointer;
+            min-width: 0;
+            overflow: hidden;
+            letter-spacing: 0.5px;
+        }
+        
+        .nav-button:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .nav-button.active {
+            color: #fff;
+            font-weight: 600;
+            background: linear-gradient(90deg, rgba(168, 85, 247, 0.15), rgba(236, 72, 153, 0.15));
+        }
+        
+        .nav-button.active::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #a855f7, #ec4899);
+        }
+        
+        .nav-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 3px;
+            background: linear-gradient(90deg, #a855f7, #ec4899);
+            border-radius: 3px;
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.7);
+        }
+        
+        /* 页面主容器 */
+        .page-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 20px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* 高级背景效果 */
+        .background-effect {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .gradient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.3;
+            animation: floatOrb 30s infinite linear;
+        }
+        
+        .orb-1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, #a855f7, transparent 70%);
+            top: -200px;
+            left: -200px;
+        }
+        
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #ec4899, transparent 70%);
+            bottom: -150px;
+            right: -150px;
+            animation-delay: 10s;
+        }
+        
+        @keyframes floatOrb {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(30px, -30px) rotate(90deg);
+            }
+            50% {
+                transform: translate(0, -60px) rotate(180deg);
+            }
+            75% {
+                transform: translate(-30px, -30px) rotate(270deg);
+            }
+        }
+        
+        /* 星光效果 */
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 4s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0.2;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+        
+        /* 标题区域 */
+        .title-section {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 20;
+        }
+        
+        .main-title {
+            font-size: 4.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff 0%, #f0abfc 50%, #c084fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            text-shadow: 0 10px 30px rgba(168, 85, 247, 0.3);
+            letter-spacing: 1px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .main-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #a855f7, #ec4899, transparent);
+            border-radius: 3px;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+        
+        /* 轮播图容器 */
+        .swiper-container {
+            width: 100%;
+            max-width: 750px; /* 减少宽度 */
+            height: 700px; /* 增加高度 */
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 
+                0 30px 60px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(255, 255, 255, 0.05),
+                inset 0 0 50px rgba(168, 85, 247, 0.1);
+            position: relative;
+            z-index: 20;
+            margin: 0 auto;
+            background: rgba(20, 20, 40, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .swiper-slide {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 10s ease;
+        }
+        
+        .swiper-slide-active img {
+            transform: scale(1.08);
+        }
+        
+        .slide-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 40px;
+            background: linear-gradient(to top, rgba(10, 10, 31, 0.9), transparent);
+            color: white;
+            z-index: 10;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .swiper-slide-active .slide-overlay {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .slide-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #fff, #f0abfc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 5px 15px rgba(168, 85, 247, 0.3);
+        }
+        
+        .slide-date {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.9);
+            letter-spacing: 0.5px;
+        }
+        
+        /* 两侧浪漫装饰 */
+        .side-decoration {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 15;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 120px;
+            opacity: 0.9;
+        }
+        
+        .left-decoration {
+            left: calc(50% - 450px);
+        }
+        
+        .right-decoration {
+            right: calc(50% - 450px);
+        }
+        
+        .decoration-line {
+            width: 1px;
+            height: 150px;
+            background: linear-gradient(to bottom, transparent, #a855f7, #ec4899, transparent);
+            margin: 20px 0;
+        }
+        
+        .decoration-text {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1rem;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            letter-spacing: 5px;
+            font-weight: 300;
+            text-transform: uppercase;
+            padding: 15px 0;
+            position: relative;
+        }
+        
+        .decoration-text::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 30px;
+            background: linear-gradient(to bottom, #a855f7, transparent);
+        }
+        
+        .decoration-text::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 30px;
+            background: linear-gradient(to top, #ec4899, transparent);
+        }
+        
+        .decoration-heart {
+            color: #f472b6;
+            font-size: 24px;
+            margin: 10px 0;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+        
+        /* 轮播导航按钮 */
+        .swiper-button-next,
+        .swiper-button-prev {
+            background: rgba(20, 20, 40, 0.7);
+            backdrop-filter: blur(10px);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            color: white;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .swiper-button-next:after,
+        .swiper-button-prev:after {
+            font-size: 26px;
+            font-weight: bold;
+        }
+        
+        .swiper-button-next:hover,
+        .swiper-button-prev:hover {
+            background: rgba(168, 85, 247, 0.3);
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 15px 40px rgba(168, 85, 247, 0.4);
+            border-color: rgba(168, 85, 247, 0.5);
+        }
+        
+        .swiper-button-next {
+            right: -35px;
+        }
+        
+        .swiper-button-prev {
+            left: -35px;
+        }
+        
+        /* 分页器 */
+        .swiper-pagination {
+            bottom: 25px !important;
+        }
+        
+        .swiper-pagination-bullet {
+            width: 14px;
+            height: 14px;
+            background: rgba(255, 255, 255, 0.3);
+            opacity: 1;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+        }
+        
+        .swiper-pagination-bullet-active {
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            transform: scale(1.4);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.7);
+        }
+        
+        /* 照片计数器 */
+        .photo-counter {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: rgba(20, 20, 40, 0.7);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            z-index: 30;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .photo-counter i {
+            color: #f0abfc;
+        }
+        
+        /* 浪漫语录 */
+        .quote-section {
+            margin-top: 60px;
+            max-width: 800px;
+            position: relative;
+            z-index: 20;
+        }
+        
+        .quote-box {
+            background: rgba(20, 20, 40, 0.4);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.3),
+                inset 0 0 50px rgba(168, 85, 247, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .quote-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #a855f7, #ec4899, transparent);
+        }
+        
+        .quote-text {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.4rem;
+            line-height: 1.8;
+            text-align: center;
+            font-style: italic;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .quote-decoration {
+            position: absolute;
+            font-size: 5rem;
+            color: rgba(168, 85, 247, 0.1);
+            z-index: 1;
+        }
+        
+        .quote-left {
+            top: 20px;
+            left: 30px;
+        }
+        
+        .quote-right {
+            bottom: 20px;
+            right: 30px;
+            transform: rotate(180deg);
+        }
+        
+        /* 底部文字 */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 20;
+            margin-top: 40px;
+        }
+        
+        .footer-text {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 1rem;
+            letter-spacing: 1px;
+            font-weight: 300;
+            text-transform: uppercase;
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 1200px) {
+            .side-decoration {
+                display: none;
+            }
+            
+            .swiper-button-next {
+                right: 15px;
+            }
+            
+            .swiper-button-prev {
+                left: 15px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .swiper-container {
+                height: 550px;
+                max-width: 700px;
+            }
+            
+            .main-title {
+                font-size: 3.2rem;
+            }
+            
+            .slide-title {
+                font-size: 1.9rem;
+            }
+            
+            .quote-box {
+                padding: 40px 30px;
+            }
+            
+            .quote-text {
+                font-size: 1.2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .swiper-container {
+                height: 450px;
+                border-radius: 20px;
+            }
+            
+            .main-title {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+                padding: 0 20px;
+            }
+            
+            .slide-title {
+                font-size: 1.6rem;
+            }
+            
+            .slide-overlay {
+                padding: 25px;
+            }
+            
+            .swiper-button-next,
+            .swiper-button-prev {
+                width: 55px;
+                height: 55px;
+            }
+            
+            .swiper-button-next:after,
+            .swiper-button-prev:after {
+                font-size: 22px;
+            }
+            
+            .quote-box {
+                padding: 30px 20px;
+            }
+            
+            .quote-text {
+                font-size: 1.1rem;
+            }
+            
+            .quote-decoration {
+                font-size: 3.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .swiper-container {
+                height: 350px;
+            }
+            
+            .main-title {
+                font-size: 2rem;
+            }
+            
+            .nav-button {
+                padding: 18px 0;
+                font-size: 14px;
+            }
+            
+            .photo-counter {
+                top: 20px;
+                right: 20px;
+                padding: 8px 15px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 修复版导航栏 - 绝对无留白 -->
+    <div class="nav-container">
+        <a href="index.html" class="nav-button">首页</a>
+        <a href="photos.html" class="nav-button active">她的模样</a>
+        <a href="words.html" class="nav-button">想对你说</a>
+        <a href="egg.html" class="nav-button">小彩蛋</a>
+    </div>
+
+    <!-- 高级背景效果 -->
+    <div class="background-effect" id="backgroundEffect">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+    </div>
+
+    <!-- 页面主内容 -->
+    <div class="page-container">
+        <!-- 标题区域 -->
+        <div class="title-section">
+            <h1 class="main-title animate__animated animate__fadeInDown">她的模样</h1>
+            <p class="subtitle animate__animated animate__fadeIn animate__delay-300">
+                每一个瞬间都值得珍藏，每一个笑容都让世界变得更美好
+            </p>
+        </div>
+
+        <!-- 轮播图容器 -->
+        <div class="relative w-full flex justify-center items-center">
+            <!-- 左侧浪漫装饰 -->
+            <div class="side-decoration left-decoration animate__animated animate__fadeInLeft animate__delay-400">
+                <div class="decoration-line"></div>
+                <div class="decoration-text">遇见你是我此生最美的幸运</div>
+                <div class="decoration-heart">❤</div>
+                <div class="decoration-text">时光因你而温柔</div>
+                <div class="decoration-line"></div>
+            </div>
+            
+            <!-- 轮播图 -->
+            <div class="swiper-container mySwiper animate__animated animate__fadeInUp">
+                <!-- 照片计数器 -->
+                <div class="photo-counter">
+                    <i class="fa fa-heart"></i>
+                    <span id="currentPhoto">1</span> / <span id="totalPhotos">8</span>
+                </div>
+                
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <img src="images/photo1.jpg" alt="和她的合照">
+                        <div class="slide-overlay">
+                            <div class="slide-title">动人的你</div>
+                            <div class="slide-date">2026见证我们的爱</div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="images/photo2.jpg" alt="她的笑脸">
+                        <div class="slide-overlay">
+                            <div class="slide-title">治愈一切的笑容</div>
+                            <div class="slide-date">你的笑是我每天的动力</div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="images/photo3.jpg" alt="日常的她">
+                        <div class="slide-overlay">
+                            <div class="slide-title">平淡中的美好</div>
+                            <div class="slide-date">最简单的日常，最深的幸福</div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="images/photo4.jpg" alt="可爱的你">
+                        <div class="slide-overlay">
+                            <div class="slide-title">像个小太阳</div>
+                            <div class="slide-date">温暖我世界的每一天</div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="images/photo5.jpg" alt="认真的你">
+                        <div class="slide-overlay">
+                            <div class="slide-title">专注的魅力</div>
+                            <div class="slide-date">认真时的你，格外迷人</div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="images/photo6.jpg" alt="调皮的你">
+                        <div class="slide-overlay">
+                            <div class="slide-title">调皮的瞬间</div>
+                            <div class="slide-date">让生活充满惊喜和乐趣</div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="images/photo7.jpg" alt="安静的你">
+                        <div class="slide-overlay">
+                            <div class="slide-title">安静的画</div>
+                            <div class="slide-date">时光静好，有你相伴</div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="images/photo8.jpg" alt="开心的你">
+                        <div class="slide-overlay">
+                            <div class="slide-title">开心的模样</div>
+                            <div class="slide-date">你一笑，整个世界都亮了</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 导航按钮 -->
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                
+                <!-- 分页器 -->
+                <div class="swiper-pagination"></div>
+            </div>
+            
+            <!-- 右侧浪漫装饰 -->
+            <div class="side-decoration right-decoration animate__animated animate__fadeInRight animate__delay-400">
+                <div class="decoration-line"></div>
+                <div class="decoration-text">眼眸里有星辰大海</div>
+                <div class="decoration-heart">💖</div>
+                <div class="decoration-text">心间有温柔岁月</div>
+                <div class="decoration-line"></div>
+            </div>
+        </div>
+        
+        <!-- 浪漫语录 -->
+        <div class="quote-section animate__animated animate__fadeInUp animate__delay-500">
+            <div class="quote-box">
+                <div class="quote-decoration quote-left">❝</div>
+                <p class="quote-text">
+                    相机能记录下你的模样，但记录不了我看到你时心跳的节奏。每一张照片背后，都是我凝视你时藏不住的爱意。
+                </p>
+                <div class="quote-decoration quote-right">❝</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部区域 -->
+    <footer class="footer">
+        <p class="footer-text">每一张照片都是时光的标本，记录着我们爱的痕迹</p>
+    </footer>
+
+    <!-- 引入Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        // 1. 创建星光背景
+        function createStars() {
+            const container = document.getElementById('backgroundEffect');
+            const starCount = 80;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                // 随机大小
+                const size = 1 + Math.random() * 3;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                
+                // 随机位置
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                
+                // 随机动画延迟和持续时间
+                const delay = Math.random() * 4;
+                const duration = 3 + Math.random() * 3;
+                star.style.animationDelay = `${delay}s`;
+                star.style.animationDuration = `${duration}s`;
+                
+                container.appendChild(star);
+            }
+        }
+        
+        // 2. Swiper轮播初始化
+        const swiper = new Swiper('.mySwiper', {
+            autoplay: {
+                delay: 6000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+                dynamicBullets: true,
+                renderBullet: function (index, className) {
+                    return '<span class="' + className + '"></span>';
+                },
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            effect: 'fade',
+            fadeEffect: {
+                crossFade: true
+            },
+            loop: true,
+            speed: 1200,
+            grabCursor: true,
+            on: {
+                init: function () {
+                    updatePhotoCounter(this);
+                },
+                slideChange: function () {
+                    updatePhotoCounter(this);
+                },
+            },
+        });
+        
+        // 3. 更新照片计数器
+        function updatePhotoCounter(swiperInstance) {
+            const current = swiperInstance.realIndex + 1;
+            const total = swiperInstance.slides.length;
+            
+            document.getElementById('currentPhoto').textContent = current;
+            document.getElementById('totalPhotos').textContent = total;
+            
+            // 添加计数器动画
+            const counter = document.querySelector('.photo-counter');
+            counter.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                counter.style.transform = 'scale(1)';
+            }, 300);
+            
+            // 更新装饰元素
+            updateDecoration(current);
+        }
+        
+        // 4. 更新装饰元素
+        function updateDecoration(currentIndex) {
+            const leftHearts = document.querySelectorAll('.left-decoration .decoration-heart');
+            const rightHearts = document.querySelectorAll('.right-decoration .decoration-heart');
+            
+            // 左侧心跳效果
+            leftHearts.forEach(heart => {
+                heart.style.animation = 'none';
+                setTimeout(() => {
+                    heart.style.animation = 'heartbeat 1.5s infinite';
+                }, 10);
+            });
+            
+            // 右侧根据当前图片改变颜色
+            const colors = ['#f472b6', '#ec4899', '#a855f7', '#8b5cf6', '#6366f1'];
+            const colorIndex = (currentIndex - 1) % colors.length;
+            rightHearts.forEach(heart => {
+                heart.style.color = colors[colorIndex];
+            });
+        }
+        
+        // 5. 图片点击放大效果
+        document.querySelectorAll('.swiper-slide img').forEach(img => {
+            img.addEventListener('click', function() {
+                // 暂停轮播自动播放
+                swiper.autoplay.stop();
+                
+                // 创建模态框
+                const modal = document.createElement('div');
+                modal.className = 'fixed inset-0 bg-black/98 flex items-center justify-center z-50 p-4 animate__animated animate__fadeIn';
+                modal.innerHTML = `
+                    <div class="relative max-w-6xl w-full">
+                        <img src="${this.src}" alt="${this.alt}" class="w-full h-auto max-h-[80vh] object-contain rounded-xl">
+                        <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/90 via-black/70 to-transparent text-white rounded-b-xl">
+                            <p class="text-2xl font-bold">${this.closest('.swiper-slide').querySelector('.slide-title').textContent}</p>
+                            <p class="text-base opacity-80 mt-2">${this.closest('.swiper-slide').querySelector('.slide-date').textContent}</p>
+                        </div>
+                        <button class="absolute top-6 right-6 text-white text-3xl bg-black/60 rounded-full w-14 h-14 flex items-center justify-center hover:bg-black/80 transition-all duration-300 hover:scale-110 hover:rotate-90" id="closeModal">
+                            <i class="fa fa-times"></i>
+                        </button>
+                        <div class="absolute top-6 left-6 text-white/80 text-sm bg-black/40 rounded-full px-4 py-2">
+                            <i class="fa fa-expand mr-2"></i> 全屏查看
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(modal);
+                
+                // 点击关闭
+                document.getElementById('closeModal').addEventListener('click', function() {
+                    modal.classList.add('animate__animated', 'animate__fadeOut');
+                    setTimeout(() => {
+                        document.body.removeChild(modal);
+                        swiper.autoplay.start(); // 恢复自动播放
+                    }, 500);
+                });
+                
+                // 点击背景关闭
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        modal.classList.add('animate__animated', 'animate__fadeOut');
+                        setTimeout(() => {
+                            document.body.removeChild(modal);
+                            swiper.autoplay.start(); // 恢复自动播放
+                        }, 500);
+                    }
+                });
+                
+                // ESC键关闭
+                document.addEventListener('keydown', function closeOnEsc(e) {
+                    if (e.key === 'Escape') {
+                        modal.classList.add('animate__animated', 'animate__fadeOut');
+                        setTimeout(() => {
+                            document.body.removeChild(modal);
+                            swiper.autoplay.start(); // 恢复自动播放
+                            document.removeEventListener('keydown', closeOnEsc);
+                        }, 500);
+                    }
+                });
+            });
+        });
+        
+        // 6. 导航栏交互
+        document.querySelectorAll('.nav-button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // 添加点击反馈
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+            });
+        });
+        
+        // 7. 页面加载完成后初始化
+        window.addEventListener('load', () => {
+            // 创建星光背景
+            createStars();
+            
+            // 添加元素进入动画
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        if (entry.target.classList.contains('title-section')) {
+                            entry.target.classList.add('animate__animated', 'animate__fadeInDown');
+                        } else {
+                            entry.target.classList.add('animate__animated', 'animate__fadeInUp');
+                        }
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            // 观察页面元素
+            document.querySelectorAll('.title-section, .swiper-container, .quote-section, .footer').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
